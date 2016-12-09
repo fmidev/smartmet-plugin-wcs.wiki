@@ -1,6 +1,7 @@
 ## Dataset Configuration
 
 The table below describes the attributes of a dataset configuration.
+
 | Attribute         | Type     | Description |
 | --- | --- | --- |
 | disabled          | bool     | This parameter can be used for disabling the dataset. |
