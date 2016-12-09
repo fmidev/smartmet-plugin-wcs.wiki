@@ -1,0 +1,2 @@
+## Overview
+WCS plugin of SmartMet Server project main target is to implement WCS (Web Coverage Service) interface standard specified in the documents at [the OGC Pages](http://www.opengeospatial.org/standards/wcs). The project takes [INSPIRE requirements](http://inspire.ec.europa.eu/inspire-implementing-rules/51763) into account in the implementation. Initial code has made by following WCS 2.0 version requirements and continnues towards WCS 2.1.
