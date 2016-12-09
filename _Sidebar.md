@@ -2,3 +2,4 @@
 
 [Introduction](Introduction)
 
+[Configuration](Configuration)
