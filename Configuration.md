@@ -1,3 +1,55 @@
+## Plugin Configuration
+
+The table below describes the relevant attributes of main configuration.
+
+| Attribute                | Type     | Description |
+| --- | --- | --- |
+| url                      | string   | The directory part of URL for WCS service. |
+| languages                | string[] | Specifies supported languages. The first (or only) language specification is treated as the default one. |
+| cswLanguages             | string[] | The attribute value specfies the supported languages of metadata provided in CSW  |
+| cswURI                   | string   | Scheme and authority (and path) parts of URI to a catalogue service to provides metadata for the configured datasets. |
+| compoundcrsURI           | string   | Specifies [CRSdefinitionResolver](http://external.opengeospatial.org/twiki_public/CRSdefinitionResolver/WebHome) URI that compine defined CRSs of a dataset dynamically into new CRS. |
+| xmlGrammarPoolDump       | string   | Specifies location of file which contains Xerces-C XML grammar pool dump. |
+| serializedXmlSchemas     | string   | Specifies file containing serialized XML schemas when provided. This file is used as fallback when schema resolution using locked XML grammar pool fails. |
+| templateDir              | string   | Specifies directory where to look for CTPP2 format template files. |
+| getCapabilitiesTemplate  | string   | Specifies CTPP2 template to use for generation of GetCapabilities XML response. |
+| describeCoverageTemplate | string   | Specifies CTPP2 template to use for generation of DesctibeCoverage XML response. |
+| getCoverageTemplate      | string   | Specifies CTPP2 template to use for generation of GetCoverage XML response. |
+| exceptionTemplate        | string   | Specifies CTPP2 template to use for generation of XML error report.|
+| ctppDumpTemplate         | string   | Specifies CTPP2 template to use for generation of debug format response. |
+| dataSetDir               | string   | Specifies directory where to look for dataset configurations. |
+| netcdfParamConfigPath    | string   | Specifies file containing netcdf parameter configurations. |
+| supportedCRSs            | string[] | Specifies the supported 2D and 3D coordinate reference systems supported in the service. |
+
+A main configuratin may look like this:
+````
+url             = "/ows";
+languages       = [ "eng", "fin" ];
+cswLanguages    = [ "eng", "fin"];
+cswURI          = "http://localhost/geonetwork/srv";
+compoundcrsURI  = "http://www.opengis.net/def/crs-compound";
+
+xmlGrammarPoolDump = "/etc/smartmet/plugins/wcs/XMLGrammarPool.dump";
+serializedXmlSchemas = "/etc/smartmet/plugins/wcs/XMLSchemas.cache";
+
+templateDir = "/etc/smartmet/plugins/wcs/templates";
+getCapabilitiesTemplate = "capabilities.c2t";
+describeCoverageTemplate = "describe_coverage.c2t";
+getCoverageTemplate = "get_coverage.c2t";
+exceptionTemplate = "exception.c2t";
+ctppDumpTemplate = "hash_dump_html.c2t";
+
+dataSetDir = "/usr/smartmet/plugins/wcs/datasets";
+
+netcdfParamConfigPath = "/usr/smartmet/plugins/wcs/netcdf.json";
+
+supportedCRSs =
+[
+"http://www.opengis.net/def/crs/EPSG/0/4326",
+"http://www.opengis.net/def/crs/EPSG/0/4258"
+];
+````
+
 ## Dataset Configuration
 
 The table below describes the attributes of a dataset configuration.
