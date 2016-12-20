@@ -21,7 +21,7 @@ The table below describes the relevant attributes of main configuration.
 | netcdfParamConfigPath    | string   | Specifies file containing netcdf parameter configurations. |
 | supportedCRSs            | string[] | Specifies the supported 2D and 3D coordinate reference systems supported in the service. |
 
-A main configuratin may look like this:
+A main configuration may look like this:
 ````
 url             = "/ows";
 languages       = [ "eng", "fin" ];
@@ -39,9 +39,9 @@ getCoverageTemplate = "get_coverage.c2t";
 exceptionTemplate = "exception.c2t";
 ctppDumpTemplate = "hash_dump_html.c2t";
 
-dataSetDir = "/usr/smartmet/plugins/wcs/datasets";
+dataSetDir = "/usr/share/smartmet/plugins/wcs/datasets";
 
-netcdfParamConfigPath = "/usr/smartmet/plugins/wcs/netcdf.json";
+netcdfParamConfigPath = "/usr/share/smartmet/plugins/wcs/netcdf.json";
 
 supportedCRSs =
 [
