@@ -66,6 +66,13 @@ The table below describes the attributes of a dataset configuration.
 | dataset           | group    | Attribute values of the group are showed in the ExtendedCapabilities part of the Capabilities response in INSPIRE ExtendedCapabilities. |
 | compoundcrs       | group    | The group of Compound CRS contains the coordinate reference system definitions of the dataset. Most of the datasets are 3-dimensional (Horizontal 2D and time dimention) and they require crs and temporal_crs attributes to be defined. |
 
+### Compound CRS group configuration
+
+| Attribute | Type | Describtion |
+| --- | --- | --- |
+| crs | string | Specifies the native 2D or 3D coordinate reference system of the dataset expressed in www.opengis.net HTTP-URI identifier notation. Notice that the grid lines of the dataset should follow the coordinate axes of native CRS. If grid points are not on the same line with coordinate axes  |
+| vertical_crs | group | Specifies vertical CRS of the dataset. Do not define the attribute if "crs" attribute value is 3D or the dataset is not 3D. |
+| temporal_crs | group | Specifies temporal reference of the dataset.  | 
 
 A dataset configuration may look like this:
 ````
