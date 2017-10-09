@@ -70,7 +70,7 @@ The table below describes the attributes of a dataset configuration.
 
 | Attribute | Type | Describtion |
 | --- | --- | --- |
-| crs | string | Specifies the native 2D or 3D coordinate reference system of the dataset expressed in www.opengis.net HTTP-URI identifier notation. Notice that the grid lines of the dataset should follow the coordinate axes of native CRS. If grid points are not on the same line with coordinate axes the dataset is not a RectifiedGrid on the native CRS and in that case the calculation of gml:offsetVector fails. |
+| crs | group | Specifies the native 2D or 3D coordinate reference system of the dataset expressed in www.opengis.net HTTP-URI identifier notation. Notice that the grid lines of the dataset should follow the coordinate axes of native CRS. If grid points are not on the same line with coordinate axes the dataset is not a RectifiedGrid on the native CRS and in that case the calculation of gml:offsetVector fails. One must define "identifier" and "abbrev" string attributes into the group.|
 | vertical_crs | group | Specifies vertical CRS of the dataset. Do not define the attribute if "crs" attribute value is 3D or the dataset is not 3D. One must define "identifier" and "abbrev" string attributes into the group. |
 | temporal_crs | group | Specifies temporal reference of the dataset. One must define "identifier" and "abbrev" string attributes into the group. | 
 
@@ -99,7 +99,11 @@ dataset:
 
 compoundcrs:
 {
-  crs = "http://www.opengis.net/def/crs/EPSG/0/4258";
+  crs:
+  {
+    identifier = "http://www.opengis.net/def/crs/EPSG/0/4258";
+    abbrev = "Lat Long";
+  };
   vertical_crs:
   {
     identifier = "http://www.opengis.net/def/crs/EPSG/0/5715";
