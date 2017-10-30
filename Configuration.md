@@ -20,6 +20,7 @@ The table below describes the relevant attributes of main configuration.
 | dataSetDir               | string   | Specifies directory where to look for dataset configurations. |
 | netcdfParamConfigPath    | string   | Specifies file containing netcdf parameter configurations. |
 | supportedCRSs            | string[] | Specifies the supported 2D and 3D coordinate reference systems supported in the service. |
+| Capabilities | group | The group contain ServiceIdentification and ServiceProvider metadata configurations. If the group is not defined, the elements are left out from the response. |
 
 A main configuration may look like this:
 ````
