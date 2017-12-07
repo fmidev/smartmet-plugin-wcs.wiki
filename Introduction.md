@@ -6,4 +6,4 @@ WCS plugin of SmartMet Server project main target is to implement WCS (Web Cover
 - Language and version negotiation.
 - GetCoverage supports [NetCDF](http://www.unidata.ucar.edu/software/netcdf/docs/) response with very light implementation by following [NetCDF CF Metadata Conventions v1.6](http://cfconventions.org/).
 - ExceptionReport is returned in XML format.
-- GetCoverage operation supports Slicing and Trimming for x, y, z and t axes (with nearest grid line selection and fixed axis naming).
+- GetCoverage operation supports Slicing and Trimming (with nearest grid line selection and fixed axis naming).
