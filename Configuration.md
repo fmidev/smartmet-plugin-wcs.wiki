@@ -50,6 +50,7 @@ supportedCRSs =
 "http://www.opengis.net/def/crs/EPSG/0/4258"
 ];
 ````
+There is also an [test configuration]( https://github.com/fmidev/smartmet-plugin-wcs/blob/master/test/base/cnf/wcs_plugin_test.conf ) in the tests.
 
 ## Dataset Configuration
 
