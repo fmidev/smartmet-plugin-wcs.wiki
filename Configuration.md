@@ -66,8 +66,8 @@ ServiceIdentification:
   {
     Keyword:
     (
-      {"forecast"},
-      {"climate"}
+      "forecast",
+      "climate"
     );
     Type: "String";
   };
