@@ -7,7 +7,7 @@ The table below describes the relevant attributes of main configuration.
 | url                      | string   | The directory part of URL for WCS service. |
 | languages                | string[] | Specifies supported languages. The first (or only) language specification is treated as the default one. |
 | cswLanguages             | string[] | The attribute value specfies the supported languages of metadata provided in CSW  |
-| cswURI                   | string   | Scheme and authority (and path) parts of URI to a catalogue service to provides metadata for the configured datasets. |
+| ~~cswURI~~                 | ~~string~~   | ~~Scheme and authority (and path) parts of URI to a catalogue service to provides metadata for the configured datasets.~~ |
 | compoundcrsURI           | string   | Specifies [CRSdefinitionResolver](http://external.opengeospatial.org/twiki_public/CRSdefinitionResolver/WebHome) URI that compine defined CRSs of a dataset dynamically into new CRS. |
 | xmlGrammarPoolDump       | string   | Specifies location of file which contains Xerces-C XML grammar pool dump. |
 | serializedXmlSchemas     | string   | Specifies file containing serialized XML schemas when provided. This file is used as fallback when schema resolution using locked XML grammar pool fails. |
@@ -27,7 +27,6 @@ A main configuration may look like this:
 url             = "/ows";
 languages       = [ "eng", "fin" ];
 cswLanguages    = [ "eng", "fin"];
-cswURI          = "http://localhost/geonetwork/srv";
 compoundcrsURI  = "http://www.opengis.net/def/crs-compound";
 
 xmlGrammarPoolDump = "/etc/smartmet/plugins/wcs/XMLGrammarPool.dump";
@@ -49,8 +48,81 @@ supportedCRSs =
 "http://www.opengis.net/def/crs/EPSG/0/4326",
 "http://www.opengis.net/def/crs/EPSG/0/4258"
 ];
+
+Capabilities:
+{
+ServiceIdentification:
+{
+  Title:
+  {
+    MultiLanguageString:
+    {
+      eng: "Download Service";
+      fin: "Latauspalvelu";
+    };
+  };
+  Abstract: "The download service provides access to climate data.";
+  Keywords:
+  {
+    Keyword:
+    (
+      {"forecast"},
+      {"climate"}
+    );
+    Type: "String";
+  };
+  ServiceType: "WCS";
+  Fees: "The use of this service and the returned data is free-of-charge";
+  AccessConstraints: "No access constraints.";
+};
+ServiceProvider:
+{
+  ProviderName: "Named Organization";
+  ProviderSite:
+  {
+    href: "http://localhost";
+  };
+  ServiceContact:
+  {                                                                                                                                                                                     
+    ContactInfo:
+    {
+      Phone:
+      {
+        Voice: "";
+        Facsimile: "";
+      };
+      Address:
+      {
+        DeliveryPoint: "";
+        City: "";
+        AdministrativeArea: "";
+        PostalCode: "";
+        Country: "";
+        ElectronicMailAddress: "";
+      };
+      OnlineResource:
+      {
+        href: "";
+      };
+      ContactInstructions: "";
+    };
+    Role: "";
+  };
+};
+OperationsMetadata:
+{
+  ExtendedCapabilities:
+  {
+    ExtendedCapabilities:
+    {
+        MetadataURL: "http://localhost/geonetwork/srv/csw?SERVICE=CSW&amp;VERSION=2.0.2&amp;REQUEST=GetCapabilities&amp;";
+        MediaType: "application/gml+xml";
+    };
+  };
+};
+};
 ````
-There is also an [test configuration]( https://github.com/fmidev/smartmet-plugin-wcs/blob/master/test/base/cnf/wcs_plugin_test.conf ) in the tests.
+There is also a [test configuration]( https://github.com/fmidev/smartmet-plugin-wcs/blob/master/test/base/cnf/wcs_plugin_test.conf ) in the tests.
 
 ## Dataset Configuration
 
