@@ -115,7 +115,10 @@ OperationsMetadata:
   {
     ExtendedCapabilities:
     {
-        MetadataURL: "http://localhost/geonetwork/srv/csw?SERVICE=CSW&amp;VERSION=2.0.2&amp;REQUEST=GetCapabilities&amp;";
+        MetadataURL:
+        {
+          URL: "http://localhost/geonetwork/srv/csw?SERVICE=CSW&amp;VERSION=2.0.2&amp;REQUEST=GetCapabilities&amp;";
+        };
         MediaType: "application/gml+xml";
     };
   };
